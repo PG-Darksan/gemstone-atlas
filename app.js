@@ -279,7 +279,7 @@
 
               <div class="gem-price-box">
                 <div class="gem-price-head">
-                  <span class="gem-price-label">高品質 時価相場 (${escapeHtml(gem.priceUnit)})</span>
+                  <span class="gem-price-label">${gem.id === "pearl" ? "高品質 時価（1珠目安）" : "高品質 時価（1ct目安）"}</span>
                   <span class="gem-trend-badge${trendClass}">5年 ${escapeHtml(gem.trend5y)}</span>
                 </div>
                 <div class="gem-price-main tabular">${escapeHtml(formatPriceRange(gem.priceUsd.fine))}</div>
