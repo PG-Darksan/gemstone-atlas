@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>世界宝石図鑑 ＆ 時価相場ガイド — GEMSTONE ATLAS</title>
+  <meta
+    name="description"
+    content="世界四大宝石・世界三大希少石・高級カラーストーン・半貴石・有機宝石の全40種類を種類別に徹底解説。2026年最新の1カラットあたり時価相場（円・ドル換算）、カラット時価シミュレーター、鉱物データ、産地・査定基準を網羅した宝石図鑑サイト。"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="世界宝石図鑑 ＆ 時価相場ガイド — GEMSTONE ATLAS" />
+  <meta
+    property="og:description"
+    content="世界の宝石40種を種類別に詳細解説。1カラット時価価値ランキング＆リアルタイム円換算シミュレーター付き。"
+  />
+  <meta property="og:url" content="https://pg-darksan.github.io/gemstone-atlas/" />
+  <meta property="og:image" content="https://pg-darksan.github.io/gemstone-atlas/assets/hero-gemstones.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=DM+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "世界宝石図鑑 ＆ 時価相場ガイド — GEMSTONE ATLAS",
+      "url": "https://pg-darksan.github.io/gemstone-atlas/",
+      "inLanguage": "ja",
+      "description": "世界の宝石を種類別に解説し、1カラットあたりの時価価値・希少性・鉱物データ・産地をまとめたインタラクティブ図鑑。"
+    }
+  </script>
+</head>
+<body id="top">
+  <!-- ======================================================================
+       Site Header
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" id="brand-home-link">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="./favicon.svg" alt="" width="34" height="34" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">世界宝石図鑑</span>
+          <span class="brand-sub">GEMSTONE ATLAS</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="メインナビゲーション">
+        <a href="#encyclopedia">宝石図鑑</a>
+        <a href="#market-board">時価相場表</a>
+        <a href="#simulator">時価試算</a>
+        <a href="#guide">査定基準・誕生石</a>
+      </nav>
+
+      <div class="header-utils">
+        <div class="currency-toggle" role="group" aria-label="表示通貨切替">
+          <button type="button" class="currency-btn is-active" id="cur-btn-jpy" data-currency="JPY" aria-pressed="true">円</button>
+          <button type="button" class="currency-btn" id="cur-btn-usd" data-currency="USD" aria-pressed="false">USD</button>
+        </div>
+
+        <a
+          href="#visitor-counter"
+          class="header-counter"
+          id="header-counter-link"
+          title="リアルタイム累計来客数（フッター詳細へ）"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span class="header-counter-label">来客</span>
+          <span class="header-counter-num tabular" id="header-visitor-count">---</span>
+        </a>
+
+        <a
+          href="https://hisator-notebook.com/"
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          class="header-pr-pill"
+          id="header-hisator-pr"
+          title="PR広告：HisatorNotebook 公式サイトへ"
+        >
+          <picture>
+            <source srcset="./assets/hisator-logo.webp" type="image/webp" />
+            <img
+              src="./assets/hisator-logo.png"
+              alt=""
+              width="20"
+              height="20"
+              class="header-pr-logo"
+              decoding="async"
+            />
+          </picture>
+          <span class="header-pr-name">HisatorNotebook</span>
+          <span class="header-pr-tag">PR</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         Hero Section
+         ==================================================================== -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-kicker">MINERALOGY &amp; MARKET VALUATION ARCHIVE · 2026</p>
+          <h1 class="hero-title" id="hero-heading">
+            世界の宝石を種類別に紐解く、<br />鉱物図鑑と時価相場ガイド
+          </h1>
+          <p class="hero-lead">
+            世界四大宝石や世界三大希少石から、幻のコレクターズストーン・人気の誕生石・日本の真珠や血赤珊瑚まで全40種を網羅。鉱物学データ、産地・歴史の解説とともに、1カラットあたりの最新時価レンジを円／米ドルで即座に比較できます。
+          </p>
+
+          <div class="hero-actions">
+            <a href="#encyclopedia" class="btn btn-primary" id="hero-cta-encyclopedia">宝石図鑑を見る</a>
+            <a href="#market-board" class="btn btn-secondary" id="hero-cta-market">時価相場ランキング</a>
+            <a href="#simulator" class="btn btn-ghost" id="hero-cta-simulator">カラット時価を試算</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat-item">
+              <span class="hero-stat-val tabular" id="hero-gem-count">40</span>
+              <span class="hero-stat-label">収録宝石（5大カテゴリー）</span>
+            </div>
+            <div class="hero-stat-item">
+              <span class="hero-stat-val tabular">3段階</span>
+              <span class="hero-stat-label">標準・高品質・トップ級時価</span>
+            </div>
+            <div class="hero-stat-item">
+              <span class="hero-stat-val tabular" id="hero-visitor-count">---</span>
+              <span class="hero-stat-label">累計来客数（リアルタイム）</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="specimen-frame" style="margin:0;">
+            <picture>
+              <source srcset="./assets/hero-gemstones.webp" type="image/webp" />
+              <img
+                src="./assets/hero-gemstones.jpg"
+                alt="トラバーチン石の上に並ぶダイヤモンド、ルビー、エメラルド、サファイア、パライバトルマリン、アレキサンドライトの標本写真"
+                width="1600"
+                height="900"
+                fetchpriority="high"
+              />
+            </picture>
+            <figcaption class="specimen-caption">
+              <span class="specimen-caption-left">
+                <span class="specimen-plate-no">PLATE 01</span>
+                <span>四大貴石 ＆ 希少変色・ネオン標本</span>
+              </span>
+              <span class="fx-pill tabular" id="fx-rate-badge">1 USD = 160.7 円 (基準)</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 1: Gemstone Encyclopedia (種類別 宝石図鑑)
+         ==================================================================== -->
+    <section class="section" id="encyclopedia" aria-labelledby="encyclopedia-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">SECTION 01 · GEMSTONE ENCYCLOPEDIA</p>
+            <h2 class="section-title" id="encyclopedia-heading">種類別 宝石図鑑 ＆ 時価一覧</h2>
+            <p class="section-desc">
+              カテゴリー・誕生月・色系統・キーワードで瞬時に絞り込み可能。各カードをクリックすると詳細な鉱物データ・3段階グレード別時価相場・査定ポイント・お手入れ方法を確認できます。
+            </p>
+          </div>
+        </div>
+
+        <div class="catalog-toolbar" role="search" aria-label="宝石図鑑の検索と絞り込み">
+          <div class="category-tabs" id="category-tabs" role="group" aria-label="宝石カテゴリー"></div>
+
+          <div class="toolbar-controls">
+            <div class="search-wrap">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <label for="gem-search-input" class="sr-only">宝石名・産地・石言葉で検索</label>
+              <input
+                type="search"
+                id="gem-search-input"
+                class="input-control"
+                placeholder="宝石名・英語名・産地・石言葉で検索（例：パライバ、ミャンマー）"
+              />
+            </div>
+
+            <div>
+              <label for="birth-month-select" class="sr-only">誕生月で絞り込み</label>
+              <select id="birth-month-select" class="select-control"></select>
+            </div>
+
+            <div>
+              <label for="color-family-select" class="sr-only">色系統で絞り込み</label>
+              <select id="color-family-select" class="select-control"></select>
+            </div>
+
+            <div>
+              <label for="sort-select" class="sr-only">並び替え</label>
+              <select id="sort-select" class="select-control">
+                <option value="featured">並び替え：おすすめ順</option>
+                <option value="price-desc">時価が高い順（高品質）</option>
+                <option value="top-desc">最高値が高い順（トップ級）</option>
+                <option value="price-asc">時価が手頃な順</option>
+                <option value="rarity-desc">希少度が高い順</option>
+                <option value="mohs-desc">モース硬度が高い順</option>
+                <option value="birth-asc">誕生月順（1月→12月）</option>
+              </select>
+            </div>
+
+            <button type="button" class="btn btn-ghost btn-sm" id="reset-filters-btn">リセット</button>
+          </div>
+
+          <div class="toolbar-meta-row">
+            <div class="result-count" id="result-count">読み込み中...</div>
+            <div class="quick-chips">
+              <button type="button" class="toggle-chip" id="bookmark-filter-btn" aria-pressed="false">★ お気に入りのみ (0)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="gem-grid" id="gem-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Sponsored Ad Banner: hisator-notebook.com
+         ==================================================================== -->
+    <aside class="sponsor-strip" aria-label="スポンサー広告 HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-card" id="ad-mid-card">
+          <div class="sponsor-logo-box">
+            <picture>
+              <source srcset="./assets/hisator-logo.webp" type="image/webp" />
+              <img
+                src="./assets/hisator-logo.png"
+                alt="HisatorNotebook アプリアイコン"
+                width="66"
+                height="66"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </div>
+
+          <div>
+            <span class="sponsor-pr-badge">PR · SPONSORED</span>
+            <h2 class="sponsor-title">宝石コレクション記録・鑑定書PDF管理・相場リサーチも1つに — HisatorNotebook</h2>
+            <p class="sponsor-desc">
+              <strong>HisatorNotebook</strong> は、階層マインドマップ・自由ノート・PDF直接書き込み・Office / Markdown編集・広告非表示の集中動画プレイヤー・3大AI（ChatGPT / Gemini / Claude）＆3大 AI CLI 連携を統合した Windows / Android 向けオールインワン・ワークスペース。宝石標本リストや鑑別書PDFの整理、4画面分割での相場リサーチにも活躍します。
+            </p>
+            <ul class="sponsor-features">
+              <li>階層マインドマップ ＆ 全体ミニマップ</li>
+              <li>PDF直接書き込み ＆ Office / Markdown編集</li>
+              <li>2分割・4画面分割リサーチ画面</li>
+              <li>広告なしの集中動画プレイヤー</li>
+              <li>3大AI ＆ 3大 AI CLI 統合ランチャー</li>
+            </ul>
+          </div>
+
+          <div class="sponsor-cta">
+            <a
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              class="btn btn-primary"
+              id="ad-mid-cta"
+            >
+              HisatorNotebook 公式サイトを見る ↗
+            </a>
+            <span class="sponsor-platform-note">Windows 10/11 · Android 8.0+ · 30言語対応</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         Section 2: Market Valuation Ranking Board (時価相場ボード)
+         ==================================================================== -->
+    <section class="section section-alt" id="market-board" aria-labelledby="market-board-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">SECTION 02 · MARKET VALUATION INDEX</p>
+            <h2 class="section-title" id="market-board-heading">全40種 1カラット時価相場ランキング</h2>
+            <p class="section-desc">
+              品質グレード別の時価レンジを対数スケールで可視化。普及品から美術館・投資級のトップクオリティまで、宝石ごとの価値の広がりを一望できます（行クリックで詳細表示）。
+            </p>
+          </div>
+
+          <div class="market-controls">
+            <div class="tier-switcher" role="group" aria-label="品質グレード切替">
+              <button type="button" class="tier-btn" id="tier-btn-standard" data-tier="standard" aria-pressed="false">標準品質</button>
+              <button type="button" class="tier-btn is-active" id="tier-btn-fine" data-tier="fine" aria-pressed="true">高品質</button>
+              <button type="button" class="tier-btn" id="tier-btn-top" data-tier="top" aria-pressed="false">トップ級</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="market-board">
+          <div class="market-board-head" aria-hidden="true">
+            <div>順位</div>
+            <div>宝石名</div>
+            <div class="market-col-bar">1ct時価レンジ（対数スケール）</div>
+            <div>時価目安</div>
+            <div class="market-col-cat">分類</div>
+            <div>5年推移</div>
+          </div>
+          <div id="market-board-body"></div>
+        </div>
+
+        <p class="market-disclaimer">
+          ※ 時価表示は2026年時点の国際ルース取引相場（GIA / 国際宝石市場指標）および国内流通価格水準を基にした参考レンジです。実際の売買・買取査定額は、色相・彩度・透明度・カット・産地証明・加熱や含浸などの処理有無・信頼できる鑑別書の有無によって大きく変動します。
+        </p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 3: Interactive Carat Valuation Simulator (カラット時価試算)
+         ==================================================================== -->
+    <section class="section" id="simulator" aria-labelledby="simulator-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">SECTION 03 · VALUATION ESTIMATOR</p>
+            <h2 class="section-title" id="simulator-heading">カラット・品質別 時価シミュレーター</h2>
+            <p class="section-desc">
+              宝石は大粒になるほど希少性が急上昇するため、2ctの石は1ctの「2倍」ではなく指数関数的に単価が跳ね上がります。宝石ごとの大粒プレミアム係数を反映した推定時価を試算できます。
+            </p>
+          </div>
+        </div>
+
+        <div class="sim-layout">
+          <div class="sim-card">
+            <div class="sim-form-group">
+              <label for="sim-gem-select" class="sim-label">1. 宝石の種類を選択</label>
+              <select id="sim-gem-select" class="select-control"></select>
+            </div>
+
+            <div class="sim-form-group">
+              <div class="sim-label">
+                <label for="sim-carat-slider">2. カラット数（1ct = 0.2g）</label>
+                <span class="sim-carat-readout tabular" id="sim-carat-readout">1.0 ct</span>
+              </div>
+              <input
+                type="range"
+                id="sim-carat-slider"
+                class="range-slider"
+                min="0.2"
+                max="10.0"
+                step="0.1"
+                value="1.0"
+              />
+              <div class="carat-presets" role="group" aria-label="カラットプリセット">
+                <button type="button" class="preset-btn" data-carat="0.3">0.3ct</button>
+                <button type="button" class="preset-btn" data-carat="0.5">0.5ct</button>
+                <button type="button" class="preset-btn is-active" data-carat="1.0">1.0ct</button>
+                <button type="button" class="preset-btn" data-carat="2.0">2.0ct</button>
+                <button type="button" class="preset-btn" data-carat="3.0">3.0ct</button>
+                <button type="button" class="preset-btn" data-carat="5.0">5.0ct</button>
+              </div>
+            </div>
+
+            <div class="sim-form-group">
+              <div class="sim-label"><span>3. 品質グレード</span></div>
+              <div class="sim-option-grid" role="group" aria-label="品質グレード選択">
+                <button type="button" class="sim-radio-btn" id="sim-tier-standard" data-sim-tier="standard">
+                  <strong>標準品質</strong>
+                  <span>商業・日常ジュエリー級</span>
+                </button>
+                <button type="button" class="sim-radio-btn is-active" id="sim-tier-fine" data-sim-tier="fine">
+                  <strong>高品質</strong>
+                  <span>鮮色・アイクリーン級</span>
+                </button>
+                <button type="button" class="sim-radio-btn" id="sim-tier-top" data-sim-tier="top">
+                  <strong>トップ級</strong>
+                  <span>極上色・投資コレクター級</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="sim-form-group" style="margin-bottom:0;">
+              <div class="sim-label"><span>4. 産地・処理・鑑別プレミアム</span></div>
+              <div class="sim-option-grid" role="group" aria-label="産地・処理条件選択">
+                <button type="button" class="sim-radio-btn is-active" id="sim-mod-standard" data-sim-origin="standard">
+                  <strong>標準流通</strong>
+                  <span>通常処理・一般産地 (1.0×)</span>
+                </button>
+                <button type="button" class="sim-radio-btn" id="sim-mod-unheated" data-sim-origin="unheated">
+                  <strong>非加熱・無処理</strong>
+                  <span>天然未処理証明 (1.45×)</span>
+                </button>
+                <button type="button" class="sim-radio-btn" id="sim-mod-prestige" data-sim-origin="prestige">
+                  <strong>名産地＋国際鑑別</strong>
+                  <span>GIA/GRS名産地指定 (2.1×)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-result-panel" aria-live="polite">
+            <div class="sim-result-top">
+              <div class="sim-gem-preview" id="sim-gem-preview"></div>
+              <div>
+                <p class="sim-result-kicker">ESTIMATED MARKET VALUE</p>
+                <h3 class="sim-result-name" id="sim-result-name">ルビー (1.0 ct)</h3>
+              </div>
+            </div>
+
+            <div class="sim-price-display">
+              <div class="sim-price-label">推定時価レンジ（参考値）</div>
+              <div class="sim-price-main tabular" id="sim-price-main">---</div>
+              <div class="sim-price-sub tabular" id="sim-price-sub">---</div>
+            </div>
+
+            <div class="sim-breakdown">
+              <div class="sim-break-item">
+                <div class="sim-break-k">1カラット換算単価</div>
+                <div class="sim-break-v tabular" id="sim-per-carat">---</div>
+              </div>
+              <div class="sim-break-item">
+                <div class="sim-break-k">大粒単価倍率</div>
+                <div class="sim-break-v tabular" id="sim-carat-premium">---</div>
+              </div>
+            </div>
+
+            <p class="sim-note" id="sim-note-text"></p>
+
+            <div>
+              <button
+                type="button"
+                class="btn btn-footer-pr"
+                id="sim-open-detail-btn"
+                data-action="open-modal"
+                data-gem-id="ruby"
+                style="width:100%;"
+              >
+                この宝石の詳しい解説・査定ポイントを見る →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Section 4: Appraisal Criteria & 12-Month Birthstones (査定基準 & 誕生石)
+         ==================================================================== -->
+    <section class="section section-alt" id="guide" aria-labelledby="guide-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">SECTION 04 · APPRAISAL KNOWLEDGE &amp; BIRTHSTONES</p>
+            <h2 class="section-title" id="guide-heading">宝石の時価を決める5大基準 ＆ 誕生石早見表</h2>
+            <p class="section-desc">
+              同じ名前の宝石でも1万円から数千万円まで価格が開く理由はどこにあるのか。鑑定士が見る重要ポイントと、月別誕生石（クリックで図鑑へ絞り込み）をまとめました。
+            </p>
+          </div>
+        </div>
+
+        <div class="guide-feature-grid">
+          <article class="editorial-card">
+            <picture>
+              <source srcset="./assets/gem-valuation.webp" type="image/webp" />
+              <img
+                src="./assets/gem-valuation.jpg"
+                alt="10倍ルーペとピンセット、エメラルド・本翡翠・インペリアルトパーズの鑑定道具写真"
+                width="1600"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <div class="editorial-card-body">
+              <h3>カラーストーンとダイヤモンドの価格決定メカニズム</h3>
+              <p>
+                ダイヤモンドは国際共通規格「4C（Carat・Color・Clarity・Cut）」で相場表（ラパポート）に連動しますが、ルビーやパライバなどの色石は<strong>「色の鮮やかさ・産地・非加熱証明」</strong>が価値の7割以上を左右します。
+              </p>
+              <div class="criteria-list">
+                <div class="criteria-item">
+                  <strong>1. 色彩（色相・明度・彩度）</strong>
+                  <span>暗すぎず薄すぎない純粋な高彩度（例：ピジョンブラッド、コーンフラワーブルー）が頂点。</span>
+                </div>
+                <div class="criteria-item">
+                  <strong>2. 処理の有無（非加熱・無含浸）</strong>
+                  <span>天然のまま美しい非加熱ルビーやノンオイル・エメラルド、A貨翡翠は桁違いのプレミアム。</span>
+                </div>
+                <div class="criteria-item">
+                  <strong>3. 産地ブランド（Origin）</strong>
+                  <span>カシミール、モゴック、コロンビア・ムゾー、ブラジル旧鉱山などは国際鑑別書で価値が跳ね上がる。</span>
+                </div>
+                <div class="criteria-item">
+                  <strong>4. 透明度と大粒希少性</strong>
+                  <span>1ct・3ct・5ctと節目を越えるたび原石出現率が激減し、1ct単価が非線形に上昇します。</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="editorial-card">
+            <picture>
+              <source srcset="./assets/organic-gems.webp" type="image/webp" />
+              <img
+                src="./assets/organic-gems.jpg"
+                alt="日本産アコヤ真珠、オーストラリア産ブラックオパール、日本産血赤珊瑚の標本写真"
+                width="1600"
+                height="900"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <div class="editorial-card-body">
+              <h3>有機宝石・特殊光学宝石の鑑賞と保管のコツ</h3>
+              <p>
+                真珠・血赤珊瑚といった海の有機宝石や、遊色効果を持つブラックオパール、変色宝石アレキサンドライトは、鉱物ファセット石とは異なる独自の美の基準とケアが必要です。
+              </p>
+              <div class="criteria-list">
+                <div class="criteria-item">
+                  <strong>真珠の「巻き」と「テリ」</strong>
+                  <span>真珠層の厚みが深い干渉色（オリエント）を生み、日本産「花珠・天女」は世界最高峰の評価。</span>
+                </div>
+                <div class="criteria-item">
+                  <strong>血赤珊瑚の「フ」と深紅</strong>
+                  <span>白い骨軸（フ）が表面に出ない濃深紅の土佐湾産丸玉は、年々資源希少性が増しています。</span>
+                </div>
+                <div class="criteria-item">
+                  <strong>オパールの遊色（赤斑）</strong>
+                  <span>漆黒の地色に赤〜橙の遊色が全面に出る豪州ライトニングリッジ産が王座。乾燥・高温は厳禁。</span>
+                </div>
+                <div class="criteria-item">
+                  <strong>硬度と劈開（へきかい）</strong>
+                  <span>硬度が高くても衝撃方向に割れる宝石（ダイヤ・トパーズ・クンツァイト）は個別保管が基本です。</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <h3 style="font-family:var(--font-display);font-size:19px;margin:0 0 14px;">
+          12ヶ月 誕生石早見表（クリックで図鑑を絞り込み）
+        </h3>
+        <div class="birthstone-grid" id="birthstone-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       Site Footer (Real-Time Visitor Counter & Sponsor Box)
+       ====================================================================== -->
+  <footer class="site-footer" id="visitor-counter">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-brand-title">世界宝石図鑑 ＆ 時価相場ガイド</h2>
+          <p class="footer-about">
+            世界四大宝石・三大希少石・カラーストーン・有機宝石まで全40種類の鉱物学的特性、歴史、査定ポイント、そして最新の1カラット時価相場をわかりやすくまとめた無料オンライン図鑑です。
+          </p>
+          <p class="footer-about" style="font-size:11.5px;">
+            ※ 掲載の時価相場は学習・比較を目的とした参考目安であり、特定の売買価格や鑑定結果を保証するものではありません。
+          </p>
+        </div>
+
+        <!-- Real-Time Visitor Counter Panel -->
+        <section class="vc-panel" aria-label="来客数カウンター">
+          <div class="vc-head">
+            <h3 class="vc-title">来客数カウンター</h3>
+            <span class="vc-live-badge">
+              <span class="vc-dot" id="vc-status-dot" aria-hidden="true"></span>
+              <span id="vc-status-note">集計取得中...</span>
+            </span>
+          </div>
+          <div class="vc-metrics">
+            <div class="vc-box">
+              <div class="vc-num tabular" id="footer-visitor-count">---</div>
+              <div class="vc-label">累計来客数</div>
+            </div>
+            <div class="vc-box">
+              <div class="vc-num tabular" id="today-visitor-count">---</div>
+              <div class="vc-label">本日の来客（JST）</div>
+            </div>
+            <div class="vc-box">
+              <div class="vc-num tabular" id="personal-visit-count">1</div>
+              <div class="vc-label">あなたの訪問回数</div>
+            </div>
+          </div>
+          <p class="vc-foot-note">
+            同一セッション内のリロード重複を除外し、リアルタイムでサイト全体の訪問者をカウントしています。
+          </p>
+        </section>
+
+        <!-- Footer Sponsor Box: hisator-notebook.com -->
+        <aside class="footer-pr-box" aria-label="HisatorNotebook 広告">
+          <div class="footer-pr-head">
+            <picture>
+              <source srcset="./assets/hisator-logo.webp" type="image/webp" />
+              <img
+                src="./assets/hisator-logo.png"
+                alt="HisatorNotebook アイコン"
+                width="44"
+                height="44"
+                class="footer-pr-icon"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <div>
+              <span class="sponsor-pr-badge" style="margin-bottom:2px;">PR · 広告</span>
+              <h3 class="footer-pr-title">HisatorNotebook</h3>
+            </div>
+          </div>
+          <p class="footer-pr-desc">
+            マインドマップ・自由ノート・PDF書き込み・広告なしの集中動画プレイヤー・3大AI＆CLI連携を1つに統合した Windows / Android 向けワークスペースアプリ。
+          </p>
+          <div>
+            <a
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              class="btn btn-footer-pr"
+              id="ad-footer-cta"
+            >
+              hisator-notebook.com を見る ↗
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <div class="footer-bottom">
+        <p style="margin:0;">
+          © 2026 世界宝石図鑑 ＆ 時価相場ガイド — GEMSTONE ATLAS.
+        </p>
+        <div class="footer-links">
+          <a href="#top">トップへ戻る</a>
+          <a href="#encyclopedia">宝石図鑑</a>
+          <a href="#market-board">時価相場表</a>
+          <a href="#simulator">時価試算</a>
+          <a href="#guide">査定基準・誕生石</a>
+          <a href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">HisatorNotebook (PR)</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       Floating Comparison Tray (Up to 3 Gemstones)
+       ====================================================================== -->
+  <div class="compare-tray" id="compare-tray" role="region" aria-label="宝石比較トレイ" hidden>
+    <div class="compare-chips" id="compare-chips"></div>
+    <button type="button" class="btn btn-footer-pr btn-sm" id="open-compare-modal-btn">並べて比較する</button>
+    <button type="button" class="btn btn-ghost btn-xs" id="clear-compare-btn" style="color:var(--ink-inv-muted);border-color:rgba(255,255,255,0.2);">クリア</button>
+  </div>
+
+  <!-- ======================================================================
+       Gemstone Detail Modal
+       ====================================================================== -->
+  <div class="modal-backdrop" id="gem-modal" role="dialog" aria-modal="true" aria-labelledby="modal-gem-title" hidden>
+    <div class="modal-dialog" id="gem-modal-dialog">
+      <div class="modal-header">
+        <div class="modal-head-left">
+          <div class="modal-gem-visual" id="modal-gem-visual"></div>
+          <div style="min-width:0;">
+            <div class="gem-meta-tags">
+              <span class="gem-cat-tag" id="modal-gem-cat">分類</span>
+              <span class="gem-birth-tag" id="modal-gem-birth">誕生石</span>
+            </div>
+            <h2 class="modal-title" id="modal-gem-title">宝石名</h2>
+            <p class="modal-sub" id="modal-gem-sub">English Name</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="詳細を閉じる">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-block">
+          <h3><span class="modal-block-tag">VALUATION</span> グレード別 時価相場レンジ</h3>
+          <div class="modal-price-tiers">
+            <div class="tier-box">
+              <div class="tier-box-label">標準・商業品質</div>
+              <div class="tier-box-price tabular" id="modal-tier-standard-main">---</div>
+              <div class="tier-box-usd tabular" id="modal-tier-standard-usd">---</div>
+            </div>
+            <div class="tier-box is-highlight">
+              <div class="tier-box-label">高品質・ジュエリー級</div>
+              <div class="tier-box-price tabular" id="modal-tier-fine-main">---</div>
+              <div class="tier-box-usd tabular" id="modal-tier-fine-usd">---</div>
+            </div>
+            <div class="tier-box">
+              <div class="tier-box-label">トップ級・コレクター／投資級</div>
+              <div class="tier-box-price tabular" id="modal-tier-top-main">---</div>
+              <div class="tier-box-usd tabular" id="modal-tier-top-usd">---</div>
+            </div>
+          </div>
+          <p id="modal-price-unit-note" style="font-size:12px;color:var(--ink-3);margin-top:8px;"></p>
+          <p id="modal-market-note" style="margin-top:6px;"></p>
+        </div>
+
+        <div class="modal-block">
+          <h3><span class="modal-block-tag">SPECS</span> 鉱物学データ</h3>
+          <div class="mineral-grid">
+            <div class="mineral-cell">
+              <div class="mineral-k">鉱物種</div>
+              <div class="mineral-v" id="modal-spec-species">-</div>
+            </div>
+            <div class="mineral-cell">
+              <div class="mineral-k">化学組成</div>
+              <div class="mineral-v tabular" id="modal-spec-formula">-</div>
+            </div>
+            <div class="mineral-cell">
+              <div class="mineral-k">結晶系</div>
+              <div class="mineral-v" id="modal-spec-crystal">-</div>
+            </div>
+            <div class="mineral-cell">
+              <div class="mineral-k">硬度</div>
+              <div class="mineral-v tabular" id="modal-spec-mohs">-</div>
+            </div>
+            <div class="mineral-cell">
+              <div class="mineral-k">屈折率</div>
+              <div class="mineral-v tabular" id="modal-spec-ri">-</div>
+            </div>
+            <div class="mineral-cell">
+              <div class="mineral-k">比重</div>
+              <div class="mineral-v tabular" id="modal-spec-sg">-</div>
+            </div>
+            <div class="mineral-cell">
+              <div class="mineral-k">光学効果・特徴</div>
+              <div class="mineral-v" id="modal-spec-optical">-</div>
+            </div>
+            <div class="mineral-cell">
+              <div class="mineral-k">主な産地</div>
+              <div class="mineral-v" id="modal-spec-origins">-</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-block">
+          <h3><span class="modal-block-tag">OVERVIEW</span> 特徴と魅力</h3>
+          <p id="modal-overview"></p>
+        </div>
+
+        <div class="modal-block">
+          <h3><span class="modal-block-tag">HISTORY</span> 歴史と名産地</h3>
+          <p id="modal-history"></p>
+        </div>
+
+        <div class="modal-block">
+          <h3><span class="modal-block-tag">APPRAISAL</span> 時価・査定を左右する重要ポイント</h3>
+          <ul class="modal-factors" id="modal-factors"></ul>
+        </div>
+
+        <div class="modal-record-callout">
+          <strong>歴史的逸品・オークション記録：</strong>
+          <span id="modal-record"></span>
+        </div>
+
+        <div class="modal-block">
+          <h3><span class="modal-block-tag">CARE</span> 耐久性と日常のお手入れ</h3>
+          <p id="modal-care"></p>
+        </div>
+
+        <div class="modal-actions-bar">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" id="modal-bookmark-btn">☆ お気に入りに保存</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="modal-compare-btn">＋ 比較トレイに追加</button>
+            <button type="button" class="btn btn-primary btn-sm" id="modal-to-sim-btn">この宝石で時価試算する</button>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="modal-copy-link-btn">URLをコピー</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       Side-by-Side Comparison Modal
+       ====================================================================== -->
+  <div class="modal-backdrop" id="compare-modal" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title" hidden>
+    <div class="modal-dialog" style="max-width:940px;">
+      <div class="modal-header">
+        <div>
+          <p class="section-kicker" style="margin:0 0 2px;">SIDE-BY-SIDE COMPARISON</p>
+          <h2 class="modal-title" id="compare-modal-title" style="font-size:20px;">選択した宝石のスペック・時価比較</h2>
+        </div>
+        <button type="button" class="modal-close-btn" id="compare-modal-close-btn" aria-label="比較ウィンドウを閉じる">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="compare-table-wrap" id="compare-table-wrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./gems-svg.js"></script>
+  <script src="./counter.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
