@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://gemstone-atlas.hisator-notebook.com/sitemap.xml
