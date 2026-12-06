@@ -2,7 +2,7 @@
 
 世界の主要宝石 **全40種** を種類別に徹底解説し、2026年基準の **1カラットあたり時価相場（円／米ドル自動換算）**・カラット時価シミュレーター・鉱物データ・産地・査定ポイントをまとめた静的Webサイトです。
 
-- **公開URL (GitHub Pages)**: https://pg-darksan.github.io/gemstone-atlas/
+- **公開URL (GitHub Pages)**: https://gemstone-atlas.hisator-notebook.com/
 - **スポンサーリンク**: [HisatorNotebook (hisator-notebook.com)](https://hisator-notebook.com/)
 
 ## 主な機能
